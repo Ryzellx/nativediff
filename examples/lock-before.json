@@ -1,0 +1,6 @@
+{
+ "name":"compat-example","lockfileVersion":3,"packages":{
+  "node_modules/@firecrawl/pdf-inspector":{"version":"1.12.0","optionalDependencies":{"@firecrawl/pdf-inspector-linux-x64-gnu":"1.12.0"}},
+  "node_modules/@firecrawl/pdf-inspector-linux-x64-gnu":{"version":"1.12.0"}
+ }
+}
