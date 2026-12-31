@@ -1,0 +1,26 @@
+name: Reproducible bug
+description: Report a result that differs from the documented behavior.
+body:
+- type: textarea
+  id: environment
+  attributes:
+    label: Environment
+    description: Which public package versions, distribution, CPU and glibc target
+      illustrate the issue?
+  validations:
+    required: true
+- type: textarea
+  id: reproduce
+  attributes:
+    label: Minimal steps
+    description: Include a small lockfile or the public package command. Remove private
+      dependency names.
+  validations:
+    required: true
+- type: textarea
+  id: difference
+  attributes:
+    label: Expected and observed results
+    description: Include exact messages after removing sensitive data.
+  validations:
+    required: true
