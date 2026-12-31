@@ -1,0 +1,15 @@
+name: NativeDiff
+description: Audit npm v2/v3 lockfile references for missing platform packages
+inputs:
+  lockfile:
+    description: Path to the lockfile
+    required: false
+    default: package-lock.json
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        FILE: ${{ inputs.lockfile }}
+      run: |
+        node "$GITHUB_ACTION_PATH/src/cli.js" check "$FILE" --markdown >> "$GITHUB_STEP_SUMMARY"
