@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NativeDiff · Release comparison</title>
+<style>
+@font-face{font-family:Space;src:url(data:font/woff2;base64,SPACE_FONT)}
+@font-face{font-family:Plex;src:url(data:font/woff2;base64,MONO_FONT)}
+*{box-sizing:border-box}
+:root{color:#152737;background:#f3f6f9;font:16px/1.5 Space,sans-serif;--blue:#1449cc;--line:#d6dfe7;--soft:#506377}
+body,h1,h2,h3,p{margin:0}header{background:#142837;color:#fff}
+nav,main{width:min(1200px,92%);margin:auto}
+nav,.brand,.row,.actions{display:flex;align-items:center;gap:12px}
+nav,.row{justify-content:space-between}nav{height:72px}.brand{font-size:23px;letter-spacing:-1px}.brand svg{width:36px}
+button,input,textarea,select{font:inherit;color:inherit;border-radius:7px;border:1px solid #b9c8d7;background:#fff;min-height:45px;padding:9px 13px;max-width:100%}
+button{font-size:15px;cursor:pointer;transition:background .15s}button:hover{background:#e4ecf4}
+button:disabled{cursor:progress;opacity:.7}button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #e59312;outline-offset:3px}
+nav button{background:transparent;border-color:#648091;font-size:14px}nav button:hover{background:#2d485b}
+main{padding:32px 0 64px}h1{font-size:clamp(28px,3.5vw,46px);letter-spacing:-1.8px;line-height:1.1}h2{font-size:22px;letter-spacing:-.6px}h3{font-size:17px}
+.layout{display:grid;grid-template-columns:320px minmax(0,1fr);gap:26px;margin-top:28px;align-items:start}
+aside,article,details{background:white;border:1px solid var(--line);border-radius:12px;min-width:0;overflow:hidden}
+aside{padding:20px}section{min-width:0}
+p,small{color:var(--soft);font-size:14px}
+aside p{margin:15px 0 0}
+code,pre,input,textarea,.num{font:14px/1.55 Plex,monospace;overflow-wrap:anywhere}
+input,textarea,select{width:100%;display:block;margin-top:6px;min-width:0}input[type=file]{font-size:13px}
+label{display:block;font-size:14px;margin:16px 0}
+[hidden]{display:none!important}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.duo label{margin-top:0}
+.primary{background:var(--blue);color:white;border-color:transparent;width:100%}.primary:hover{background:#0c3599}
+#error{color:#a32918}hr{border:none;border-top:1px solid var(--line);margin:20px 0}
+#add{display:flex;gap:8px;align-items:end}#add label{flex:1;margin:12px 0 0}
+.head{padding:22px 24px}.head h2{font-size:clamp(20px,2.25vw,29px);overflow-wrap:anywhere;margin:4px 0}
+.head p{max-width:68ch}.num{font-size:13px}
+#report{display:grid;gap:18px}.plot{background:#132b3e;color:#fff;padding:22px 24px}
+.plot p,.plot small{color:#c5d9e9}.plot .row{align-items:start}.plot h2{color:#fff;margin-bottom:3px}
+.plot svg{width:100%;display:block;margin:10px auto 0}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:15px}
+td,th{padding:12px 20px;border-top:1px solid #e3e9ee;overflow-wrap:anywhere}th{font-size:14px;color:#475d71;background:#f6f9fc;font-weight:500}
+b{font-weight:500} tr.mark{background:#fff2e9}.blocked,.mismatch,.missing{color:#ad3614}.fits,.present{color:#086049}.unknown,.unverified{color:#526474}
+.state{display:inline-flex;gap:7px;align-items:center}.state:before{content:"";width:8px;height:8px;background:currentColor;border-radius:50%}.unknown:before,.unverified:before{background:transparent;border:1px dashed currentColor}
+summary{cursor:pointer;min-height:48px;padding:15px 20px}details p,details pre{margin:0 20px 18px}pre{white-space:pre-wrap}#tag{font:13px Plex,monospace;color:#476176}
+#intro{margin:7px 0 0;font-size:16px}
+#jump{display:none}@media(max-width:870px){.layout{grid-template-columns:100%;gap:18px}#jump{display:block}.top{align-items:start;flex-wrap:wrap}aside{padding:16px}#tag{font-size:12px}.head,.plot{padding:17px}td,th{padding:12px 10px;font-size:14px}main{padding-top:22px}#report{scroll-margin-top:10px}#options{margin:0}.layout{margin-top:20px}}
+@media(max-width:480px){.brand{font-size:20px;gap:6px}.brand svg{width:29px}nav{height:64px}.actions{gap:6px}button{font-size:14px;padding:8px}.plot svg{min-height:82px} td,th,.num{font-size:12px;padding:10px 6px}th{width:25%}.head .num{padding:0}.state{gap:4px}.state:before{width:6px;height:6px}nav button{font-size:13px}.plot h2{font-size:20px}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+<header><nav><div class="brand"><svg viewBox="0 0 40 40" fill="none" stroke="#7edfff" stroke-width="3"><path d="M3 11L20 3 37 11 20 19Z M3 20L20 28 37 20 M3 29L20 37 37 29"/><path stroke="white" d="M20 19V37"/></svg>NativeDiff</div><button id="guide">CLI guide</button></nav></header>
+<main>
+<div class="row top"><div><h1>Release comparison</h1><p id="intro">Check Linux runtime requirements before you upgrade.</p></div>
+<div class="actions"><button id="jump">Results</button><button id="reset">Show example</button><button id="download">Export JSON</button></div></div>
+<div class="layout">
+<aside>
+<form id="load"><h2>Compare inputs</h2><label>Source<select id="kind"><option value="registry">npm registry</option><option value="files">Local .tgz or ELF</option><option value="lockfile">Audit a lockfile</option></select></label>
+<div id="registry"><label>Native package<textarea id="pkg" rows="2" required spellcheck="false" style="resize:vertical"></textarea></label><div class="duo"><label>Before<input id="old" required></label><label>After<input id="next" required></label></div></div>
+<div id="files" hidden><label>Previous binary or archive<input type="file" id="prev"></label><label>New binary or archive<input type="file" id="curr"></label></div>
+<div id="lockfile" hidden><label>package-lock.json<input type="file" id="audit" accept=".json"></label></div>
+<button class="primary" id="run">Compare releases</button>
+<p id="hint"></p><p id="error" role="alert"></p></form>
+<div id="options"><hr><h3>Additional target</h3><form id="add"><label>Architecture and glibc<input id="arch" value="arm64:2.35" required></label><button>Add</button></form></div>
+</aside>
+<section id="report" aria-live="polite"></section>
+</div>
+<details id="docs" style="margin-top:18px"><summary>Run locally with Node.js 20 or newer</summary>
+<pre>node src/cli.js check package-lock.json
+node src/cli.js diff old.tgz new.tgz --target x64:2.34
+node src/cli.js npm @firecrawl/pdf-inspector-linux-x64-gnu 1.12.0 1.13.0 --json</pre>
+<p>“Fits” means the measured glibc floor is within your target. Other shared libraries, packaging and application behavior require separate testing. The tool never runs package code.</p></details>
+</main>
+<script>/*CORE*/
+const demo=/*EXAMPLE*/
+</script><script>/*VIEW*/</script></html>
